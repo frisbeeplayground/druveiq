@@ -1,0 +1,316 @@
+1. Problem Statement
+
+Professionals and students spend significant time driving but cannot safely engage in active learning during this time. Existing solutions (podcasts, audiobooks, generic voice assistants) are passive, non-interactive, and do not track learning progress.
+
+There is no voice-first, conversational learning system designed specifically for:
+
+Hands-free driving
+
+Structured learning (DSA, software architecture, exams, skills)
+
+Personalized progress tracking
+
+Performance-aware revision
+
+2. Product Vision
+
+To build a hands-free AI learning copilot that enables users to actively learn, revise, and practice skills through natural conversation while driving, with full awareness of their past performance and learning history.
+
+“Turn commute time into confident mastery.”
+
+3. Goals & Success Metrics
+🎯 Primary Goals
+
+Enable safe, voice-only learning during driving
+
+Improve retention through conversational revision
+
+Build user confidence via mastery recall
+
+📊 Success Metrics (MVP)
+
+Avg. session duration ≥ 10 minutes
+
+≥ 3 learning sessions per week per active user
+
+≥ 60% user return within 7 days
+
+≥ 70% of users complete at least 1 topic
+
+4. Target Users
+Primary
+
+Software engineers (DSA, System Design, Interview Prep)
+
+Final-year CS students
+
+Secondary (Future)
+
+Competitive exam aspirants
+
+Language & music learners
+
+Working professionals
+
+5. Core Use Cases
+UC-1: Conversational Learning
+
+User can ask:
+
+“Explain binary search”
+
+“Give me hints”
+
+“Ask me a question”
+
+“Explain again but shorter”
+
+UC-2: Performance-Aware Revision
+
+App recalls:
+
+Previously solved topics
+
+Weak areas
+
+Past mistakes
+
+Example:
+
+“You solved this before but struggled with edge cases.”
+
+UC-3: Quiz & Hint Mode
+
+App asks questions
+
+User answers verbally
+
+App evaluates correctness (approximate)
+
+Offers hints or full solution
+
+UC-4: Resume Learning
+
+“Continue from where I stopped yesterday”
+
+6. Key Features (MVP)
+6.1 Voice-Only Interaction
+
+No mandatory screen interaction
+
+Wake word or push-to-talk
+
+Interruptible responses
+
+6.2 Learning Modes
+Mode	Description
+Explain	Structured topic explanation
+Hint	Step-by-step guided hints
+Quiz	Verbal Q&A
+Revise	Short recap based on history
+Challenge	Higher difficulty based on mastery
+6.3 Learning History & Performance Memory
+Tracked Data:
+
+Topics attempted
+
+Attempts count
+
+Correctness score
+
+Weak areas
+
+Last interaction time
+
+Voice Usage:
+
+“You’ve already solved this problem before.”
+
+6.4 Mastery Scoring
+
+Each topic gets a mastery score (0–100), based on:
+
+Correct answers
+
+Hints requested
+
+Repetition frequency
+
+Time gap between sessions
+
+6.5 Safety-Aware Responses
+
+Short answers (30–90 seconds)
+
+Auto-pause on interruptions
+
+Resume after pause
+
+7. Non-Goals (MVP)
+
+No code editor
+
+No screen-based tutorials
+
+No offline mode (initially)
+
+No Android Auto UI customization
+
+8. User Flow (MVP)
+App Launch
+  ↓
+Voice Onboarding (Skill Level + Focus)
+  ↓
+User Speaks Topic / Command
+  ↓
+Conversation Orchestrator
+  ↓
+LLM + Learning Memory
+  ↓
+Voice Response
+  ↓
+Performance Update
+
+9. Functional Requirements
+FR-1: Voice Input
+
+Must support continuous listening
+
+Must handle interruptions
+
+FR-2: Speech-to-Text
+
+Real-time transcription
+
+Error-tolerant parsing
+
+FR-3: Conversation Orchestration
+
+Maintain topic context
+
+Decide mode (explain / quiz / revise)
+
+FR-4: Learning Memory
+
+Store per-topic performance
+
+Retrieve summarized memory
+
+FR-5: RAG-Based Answering
+
+Use curated content
+
+Avoid hallucinations
+
+10. Non-Functional Requirements
+Requirement	Target
+Latency	< 2 sec response
+Availability	99%
+Data Security	Encrypted storage
+Voice Failover	Graceful retry
+Scalability	10k concurrent users
+11. Architecture Overview (High-Level)
+Android App
+ ├─ Voice Capture
+ ├─ TTS Playback
+ └─ Session Manager
+        ↓
+Backend
+ ├─ Conversation Orchestrator
+ ├─ Learning Memory Service
+ ├─ Mastery Scoring Engine
+ └─ RAG Service
+        ↓
+LLM
+
+12. Content Scope (MVP)
+DSA Topics:
+
+Arrays
+
+Binary Search
+
+Recursion
+
+Sorting
+
+Linked Lists
+
+Each topic includes:
+
+Explanation
+
+Common mistakes
+
+Quiz questions
+
+Hint ladders
+
+13. Analytics & Telemetry
+
+Track:
+
+Session length
+
+Topics completed
+
+Hints vs solutions
+
+Repeated topics
+
+Drop-offs
+
+14. Risks & Mitigations
+Risk	Mitigation
+Voice misinterpretation	Confirmation prompts
+Hallucination	RAG + guardrails
+Cognitive overload	Short responses
+Safety concerns	Voice-only UX
+15. Future Enhancements (Post-MVP)
+
+Android Auto deep integration
+
+CarPlay support
+
+Singing & music modules
+
+Exam syllabus packs
+
+Visual progress dashboard
+
+Offline caching
+
+16. Open Questions
+
+Wake word vs push-to-talk?
+
+On-device vs cloud STT?
+
+Daily learning reminders?
+
+Multi-language support?
+
+17. Definition of Done (MVP)
+
+User can complete 1 topic fully via voice
+
+App remembers past performance
+
+App adapts difficulty
+
+App runs without screen interaction
+
+No hallucinated answers
+
+18. Summary
+
+This product is a voice-first, learning-focused AI system, not a generic assistant.
+Its competitive edge lies in:
+
+Performance memory
+
+Conversational pedagogy
+
+Driving-safe UX
+
+Structured learning paths
