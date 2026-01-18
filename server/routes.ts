@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertSessionSchema } from "@shared/schema";
+import { insertSessionSchema, insertContentSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(
@@ -115,6 +115,56 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error fetching stats:", error);
       res.status(500).json({ error: "Failed to fetch stats" });
+    }
+  });
+  
+  app.get("/api/content", async (req, res) => {
+    try {
+      const content = await storage.getAllContent();
+      res.json(content);
+    } catch (error) {
+      console.error("Error fetching content:", error);
+      res.status(500).json({ error: "Failed to fetch content" });
+    }
+  });
+  
+  app.get("/api/content/:id", async (req, res) => {
+    try {
+      const content = await storage.getContent(req.params.id);
+      if (!content) {
+        return res.status(404).json({ error: "Content not found" });
+      }
+      res.json(content);
+    } catch (error) {
+      console.error("Error fetching content:", error);
+      res.status(500).json({ error: "Failed to fetch content" });
+    }
+  });
+  
+  app.post("/api/content", async (req, res) => {
+    try {
+      const validatedData = insertContentSchema.parse(req.body);
+      const content = await storage.createContent(validatedData);
+      res.status(201).json(content);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid content data", details: error.errors });
+      }
+      console.error("Error creating content:", error);
+      res.status(500).json({ error: "Failed to create content" });
+    }
+  });
+  
+  app.delete("/api/content/:id", async (req, res) => {
+    try {
+      const deleted = await storage.deleteContent(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Content not found" });
+      }
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting content:", error);
+      res.status(500).json({ error: "Failed to delete content" });
     }
   });
 

@@ -111,3 +111,42 @@ export type UserStats = z.infer<typeof userStatsSchema>;
 
 export const voiceStateSchema = z.enum(["idle", "listening", "thinking", "speaking"]);
 export type VoiceState = z.infer<typeof voiceStateSchema>;
+
+export const contentTypeSchema = z.enum(["pdf", "link", "text"]);
+export type ContentType = z.infer<typeof contentTypeSchema>;
+
+export const contentStatusSchema = z.enum(["processing", "ready", "failed"]);
+export type ContentStatus = z.infer<typeof contentStatusSchema>;
+
+export const userContent = pgTable("user_content", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  title: text("title").notNull(),
+  type: text("type").notNull(),
+  source: text("source"),
+  category: text("category").notNull().default("General"),
+  description: text("description"),
+  estimatedMinutes: integer("estimated_minutes").notNull().default(15),
+  icon: text("icon").notNull().default("book"),
+  status: text("status").notNull().default("processing"),
+  content: jsonb("content").$type<TopicContent>(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertContentSchema = createInsertSchema(userContent).omit({
+  id: true,
+  createdAt: true,
+  content: true,
+  status: true,
+});
+
+export type InsertContent = z.infer<typeof insertContentSchema>;
+export type UserContent = typeof userContent.$inferSelect;
+
+export const categoryColors: Record<string, string> = {
+  "Data Structures": "gradient-primary",
+  "Algorithms": "gradient-coral",
+  "Programming": "gradient-teal",
+  "Business": "gradient-amber",
+  "Science": "gradient-pink",
+  "General": "gradient-primary",
+};

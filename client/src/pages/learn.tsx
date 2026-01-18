@@ -1,15 +1,15 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { VoiceWaveform, VoicePulse } from "@/components/voice-waveform";
 import { ModeBadge } from "@/components/mode-badge";
-import { ModeSelect, QuickActions } from "@/components/quick-actions";
+import { QuickActions } from "@/components/quick-actions";
 import { cn } from "@/lib/utils";
-import { Mic, MicOff, X, ArrowLeft } from "lucide-react";
+import { Mic, MicOff, X, Plus, Sparkles, BookOpen } from "lucide-react";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import type { Topic, LearningMode, VoiceState, LearningSession } from "@shared/schema";
+import type { Topic, LearningMode, VoiceState, LearningSession, UserContent } from "@shared/schema";
 
 interface ConversationMessage {
   role: "user" | "assistant";
@@ -30,7 +30,17 @@ export default function LearnPage() {
     queryKey: ["/api/topics"],
   });
   
+  const { data: userContent = [] } = useQuery<UserContent[]>({
+    queryKey: ["/api/content"],
+  });
+  
+  const readyContent = userContent.filter(c => c.status === "ready");
+  const allLearningItems = [...topics, ...readyContent];
+  
   const selectedTopic = topics.find(t => t.id === selectedTopicId);
+  const selectedContent = userContent.find(c => c.id === selectedTopicId);
+  const selectedItem = selectedTopic || selectedContent;
+  const itemTitle = selectedTopic?.name || selectedContent?.title || "Learning";
   
   const startSessionMutation = useMutation({
     mutationFn: async (data: { topicId: string; mode: LearningMode }) => {
@@ -40,7 +50,7 @@ export default function LearnPage() {
     onSuccess: (session: LearningSession) => {
       setSessionId(session.id);
       setIsSessionActive(true);
-      simulateAssistantResponse(`Let's learn about ${selectedTopic?.name}. I'll explain this topic step by step. Say "ready" when you want me to begin, or ask any specific question.`);
+      simulateAssistantResponse(`Let's learn about ${itemTitle}. I'll explain this topic step by step. Say "ready" when you want me to begin, or ask any specific question.`);
     },
   });
   
@@ -100,12 +110,13 @@ export default function LearnPage() {
         timestamp: new Date(),
       }]);
       
+      const content = selectedTopic?.content || selectedContent?.content;
       const responses: Record<string, string> = {
-        "Explain the concept again": `Sure! Let me break it down differently. ${selectedTopic?.content?.explanation?.slice(0, 200) || "This concept involves understanding the fundamental principles and applying them systematically."}...`,
+        "Explain the concept again": `Sure! Let me break it down differently. ${content?.explanation?.slice(0, 200) || "This concept involves understanding the fundamental principles and applying them systematically."}...`,
         "Can you give me an example?": "Here's a practical example: Imagine you have a sorted list of numbers from 1 to 100. To find number 73, instead of checking each number, you check the middle (50). Since 73 is greater, you only look at 51-100. Keep halving until you find it!",
-        "What are the edge cases?": selectedTopic?.content?.commonMistakes?.[0] || "Common edge cases include empty inputs, single elements, and boundary conditions. Always validate your inputs first.",
-        "Quiz me on this": selectedTopic?.content?.quizQuestions?.[0]?.question || "What is the time complexity of this approach, and why is it efficient?",
-        "I'm ready for the next topic": "Great progress! You can select a new topic from the Topics tab, or we can continue with more advanced concepts here.",
+        "What are the edge cases?": content?.commonMistakes?.[0] || "Common edge cases include empty inputs, single elements, and boundary conditions. Always validate your inputs first.",
+        "Quiz me on this": content?.quizQuestions?.[0]?.question || "What is the time complexity of this approach, and why is it efficient?",
+        "I'm ready for the next topic": "Great progress! You can select a new topic from the Library, or we can continue with more advanced concepts here.",
       };
       
       simulateAssistantResponse(responses[randomMessage] || "Let me explain that further...");
@@ -115,10 +126,11 @@ export default function LearnPage() {
   }, [voiceState, selectedTopic, simulateAssistantResponse]);
   
   const handleQuickAction = useCallback((action: string) => {
+    const content = selectedTopic?.content || selectedContent?.content;
     const actionResponses: Record<string, string> = {
       repeat: `Let me repeat that. ${conversation[conversation.length - 1]?.content?.slice(0, 150) || "The key concept here is..."}`,
-      hint: selectedTopic?.content?.quizQuestions?.[0]?.hints?.[0] || "Think about how you would approach this problem step by step. What's the first thing you need to consider?",
-      quiz: selectedTopic?.content?.quizQuestions?.[0]?.question || "Here's a question: What makes this approach efficient compared to alternatives?",
+      hint: content?.quizQuestions?.[0]?.hints?.[0] || "Think about how you would approach this problem step by step. What's the first thing you need to consider?",
+      quiz: content?.quizQuestions?.[0]?.question || "Here's a question: What makes this approach efficient compared to alternatives?",
       next: "Moving on to the next concept. Are you ready?",
     };
     
@@ -130,7 +142,7 @@ export default function LearnPage() {
       }]);
       simulateAssistantResponse(actionResponses[action]);
     }
-  }, [conversation, selectedTopic, simulateAssistantResponse]);
+  }, [conversation, selectedTopic, selectedContent, simulateAssistantResponse]);
   
   const handleStartSession = useCallback((topicId: string) => {
     setSelectedTopicId(topicId);
@@ -146,45 +158,79 @@ export default function LearnPage() {
       <div className="flex flex-col h-full p-4 pb-20">
         <div className="flex-1 flex flex-col items-center justify-center text-center space-y-6">
           <div className="relative">
-            <div className="w-32 h-32 rounded-full bg-primary/10 flex items-center justify-center">
-              <Mic className="w-12 h-12 text-primary" />
+            <div className="w-32 h-32 rounded-full gradient-primary flex items-center justify-center shadow-lg">
+              <Mic className="w-12 h-12 text-white" />
+            </div>
+            <div className="absolute -bottom-2 -right-2 w-10 h-10 rounded-full gradient-coral flex items-center justify-center shadow-md">
+              <Sparkles className="w-5 h-5 text-white" />
             </div>
           </div>
           
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold">Ready to Learn?</h1>
+            <h1 className="text-2xl font-bold gradient-text">Ready to Learn?</h1>
             <p className="text-muted-foreground max-w-sm">
-              Select a topic to begin your voice learning session. 
-              Speak naturally and I'll guide you through the concepts.
+              Select any topic to begin your voice learning session. 
+              Upload your own content or choose from our library.
             </p>
           </div>
           
-          <div className="w-full max-w-sm space-y-3">
-            <p className="text-sm text-muted-foreground">Quick Start:</p>
-            <div className="grid grid-cols-2 gap-2">
-              {topics.slice(0, 4).map((topic) => (
-                <Button
-                  key={topic.id}
-                  variant="outline"
-                  className="h-auto py-3 px-4 flex flex-col items-start text-left"
-                  onClick={() => handleStartSession(topic.id)}
-                  data-testid={`button-quick-start-${topic.id}`}
-                >
-                  <span className="font-medium text-sm">{topic.name}</span>
-                  <span className="text-xs text-muted-foreground">{topic.estimatedMinutes} min</span>
-                </Button>
-              ))}
+          {allLearningItems.length > 0 ? (
+            <div className="w-full max-w-sm space-y-3">
+              <p className="text-sm text-muted-foreground">Quick Start:</p>
+              <div className="grid grid-cols-2 gap-3">
+                {allLearningItems.slice(0, 4).map((item) => {
+                  const isContent = 'title' in item;
+                  const title = isContent ? (item as UserContent).title : (item as Topic).name;
+                  const gradient = isContent ? "gradient-teal" : "gradient-primary";
+                  
+                  return (
+                    <Card
+                      key={item.id}
+                      className="h-auto p-3 cursor-pointer hover-elevate active-elevate-2 overflow-hidden"
+                      onClick={() => handleStartSession(item.id)}
+                      data-testid={`button-quick-start-${item.id}`}
+                    >
+                      <div className="flex flex-col items-start text-left gap-2">
+                        <div className={cn("w-8 h-8 rounded-lg flex items-center justify-center", gradient)}>
+                          <BookOpen className="h-4 w-4 text-white" />
+                        </div>
+                        <div>
+                          <span className="font-medium text-sm line-clamp-1">{title}</span>
+                          <span className="text-xs text-muted-foreground block">{item.estimatedMinutes} min</span>
+                        </div>
+                      </div>
+                    </Card>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ) : (
+            <Card className="w-full max-w-sm border-dashed border-2 p-6">
+              <div className="text-center space-y-3">
+                <div className="mx-auto w-12 h-12 rounded-full bg-muted flex items-center justify-center">
+                  <Plus className="h-6 w-6 text-muted-foreground" />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  No content yet. Add your first lesson!
+                </p>
+                <Link href="/add">
+                  <Button className="gradient-primary border-0" data-testid="button-add-content">
+                    Add Content
+                  </Button>
+                </Link>
+              </div>
+            </Card>
+          )}
           
-          <Button
-            variant="ghost"
-            className="text-muted-foreground"
-            onClick={() => navigate("/topics")}
-            data-testid="button-view-all-topics"
-          >
-            View all topics
-          </Button>
+          <Link href="/library">
+            <Button
+              variant="ghost"
+              className="text-primary"
+              data-testid="button-view-library"
+            >
+              Browse Library
+            </Button>
+          </Link>
         </div>
       </div>
     );
@@ -202,7 +248,7 @@ export default function LearnPage() {
           <X className="h-5 w-5" />
         </Button>
         <div className="text-center">
-          <h2 className="font-medium text-sm">{selectedTopic?.name}</h2>
+          <h2 className="font-medium text-sm">{itemTitle}</h2>
           <ModeBadge mode={currentMode} size="sm" className="mt-1" />
         </div>
         <div className="w-9" />
@@ -218,9 +264,9 @@ export default function LearnPage() {
             )}
           >
             <Card className={cn(
-              "p-3",
+              "p-3 border-0",
               msg.role === "user" 
-                ? "bg-primary text-primary-foreground" 
+                ? "gradient-primary text-white" 
                 : "bg-card"
             )}>
               <p className="text-sm leading-relaxed">{msg.content}</p>
@@ -284,18 +330,19 @@ export default function LearnPage() {
             <Button
               size="lg"
               className={cn(
-                "w-20 h-20 rounded-full shadow-lg transition-all",
-                voiceState === "listening" && "bg-destructive hover:bg-destructive/90",
-                voiceState !== "listening" && "bg-primary hover:bg-primary/90"
+                "w-20 h-20 rounded-full shadow-lg",
+                voiceState === "listening" 
+                  ? "bg-destructive hover:bg-destructive/90" 
+                  : "gradient-primary"
               )}
               onClick={handlePushToTalk}
               disabled={voiceState === "thinking" || voiceState === "speaking"}
               data-testid="button-push-to-talk"
             >
               {voiceState === "listening" ? (
-                <MicOff className="h-8 w-8" />
+                <MicOff className="h-8 w-8 text-white" />
               ) : (
-                <Mic className="h-8 w-8" />
+                <Mic className="h-8 w-8 text-white" />
               )}
             </Button>
           </div>

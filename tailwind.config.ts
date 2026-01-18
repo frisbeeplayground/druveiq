@@ -84,6 +84,12 @@ export default {
           busy: "rgb(239 68 68)",
           offline: "rgb(156 163 175)",
         },
+        coral: "hsl(var(--coral) / <alpha-value>)",
+        teal: "hsl(var(--teal) / <alpha-value>)",
+        amber: "hsl(var(--amber) / <alpha-value>)",
+        pink: "hsl(var(--pink) / <alpha-value>)",
+        "gradient-start": "hsl(var(--gradient-start) / <alpha-value>)",
+        "gradient-end": "hsl(var(--gradient-end) / <alpha-value>)",
       },
       keyframes: {
         "accordion-down": {

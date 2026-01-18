@@ -9,7 +9,8 @@ import { BottomNavigation } from "@/components/bottom-navigation";
 import NotFound from "@/pages/not-found";
 import LearnPage from "@/pages/learn";
 import ProgressPage from "@/pages/progress";
-import TopicsPage from "@/pages/topics";
+import LibraryPage from "@/pages/library";
+import AddContentPage from "@/pages/add-content";
 import { GraduationCap } from "lucide-react";
 
 function Router() {
@@ -17,7 +18,8 @@ function Router() {
     <Switch>
       <Route path="/" component={LearnPage} />
       <Route path="/progress" component={ProgressPage} />
-      <Route path="/topics" component={TopicsPage} />
+      <Route path="/library" component={LibraryPage} />
+      <Route path="/add" component={AddContentPage} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -26,18 +28,18 @@ function Router() {
 function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-[100] border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+      <header className="sticky top-0 z-[100] border-b border-border/50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="flex h-14 items-center justify-between px-4">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-md bg-primary">
-              <GraduationCap className="h-5 w-5 text-primary-foreground" />
+            <div className="p-1.5 rounded-lg gradient-primary">
+              <GraduationCap className="h-5 w-5 text-white" />
             </div>
-            <span className="font-semibold text-lg">DriveLearn</span>
+            <span className="font-bold text-lg gradient-text">DriveLearn</span>
           </div>
           <ThemeToggle />
         </div>
       </header>
-      <main className="pb-16">
+      <main className="pb-20">
         {children}
       </main>
       <BottomNavigation />

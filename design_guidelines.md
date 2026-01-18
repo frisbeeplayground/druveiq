@@ -1,39 +1,36 @@
-# Voice Learning Copilot - Design Guidelines
+# DriveLearn - Design Guidelines
 
 ## Design Approach
-**System Selected:** Material Design 3 + Custom Voice-Centric Patterns  
-**Rationale:** Android-native app requiring clarity, accessibility, and minimal cognitive load for driving safety. Material's elevation system and adaptive components work well for layered information display.
+**System Selected:** Material Design 3 (Material You) + Custom Voice-First Patterns  
+**Rationale:** Mobile web app requiring vibrant, engaging aesthetics while maintaining driving safety. Material You's dynamic color system and adaptive components provide the colorful, playful foundation needed for diverse learning content.
 
 **Design Principles:**
-1. **Safety First:** Large touch targets, high contrast, minimal visual complexity
-2. **Voice-Forward:** UI supports voice interaction, not replaces it
-3. **Progress Clarity:** Learning mastery always visible
-4. **Calm Interface:** Reduced motion, clear hierarchy
+1. **Safety First:** Large touch targets (56px minimum), high contrast, minimal cognitive load
+2. **Voice-Forward:** UI supports but doesn't compete with voice interaction
+3. **Vibrant Learning:** Colorful, energetic design makes learning exciting
+4. **Content Flexibility:** Supports any subject matter through adaptable categories
 
 ---
 
 ## Typography
 
-**Font Family:** Roboto (system default) + Roboto Mono (code/stats)
+**Font Family:** Roboto (primary) + Roboto Mono (stats/code)
 
 **Hierarchy:**
-- Headlines: Roboto Medium, 28-32px (topic names, main headings)
-- Subheads: Roboto Regular, 20-24px (section titles)
-- Body: Roboto Regular, 16-18px (explanations, content)
-- Captions: Roboto Regular, 14px (timestamps, meta info)
-- Stats/Scores: Roboto Mono Bold, 24-36px (mastery scores, streaks)
+- Display: Roboto Bold, 32-40px (lesson titles, main headings)
+- Headlines: Roboto Medium, 24-28px (section titles, topic names)
+- Body: Roboto Regular, 18-20px (explanations, content - larger for readability)
+- Captions: Roboto Regular, 14-16px (timestamps, metadata)
+- Stats: Roboto Mono Bold, 28-36px (progress scores, streaks)
 
 ---
 
 ## Layout System
 
-**Spacing Units:** Consistent 4px grid - use multiples of 4, 8, 16, 24, 32  
-**Primary Units:** 8px, 16px, 24px for most spacing  
-**Generous padding:** 24-32px for main content areas
-
-**Container Widths:**
-- Mobile: Full width with 16px horizontal padding
-- Content max-width: None (mobile-first)
+**Spacing Units:** 8px, 16px, 24px, 32px (4px grid system)  
+**Standard Padding:** 24px horizontal, 32px vertical for main content  
+**Touch Targets:** 56px minimum height, 16px minimum spacing between interactive elements  
+**Container:** Full width with 16-24px horizontal padding (mobile-first)
 
 ---
 
@@ -41,117 +38,133 @@
 
 ### Core Components
 
-**1. Voice Session Card (Primary Interface)**
-- Large waveform visualization (animated during speech)
-- Current topic display (top)
-- Mode indicator badge (Explain/Quiz/Hint)
-- Push-to-talk button: 80px circular FAB, bottom center
-- Transcription display area (real-time text feedback)
-- Quick action chips: "Repeat", "Next", "Quiz Me"
+**1. Voice Session Interface**
+- Animated waveform visualization (full-width, prominent)
+- Current lesson display with category badge
+- Mode indicator: "Learning" / "Quiz" / "Review"
+- Large circular push-to-talk FAB (80px, bottom center)
+- Live transcription area with gradient background
+- Quick action chips: "Repeat", "Explain More", "Quiz Me", "Skip"
 
-**2. Progress Dashboard**
-- Mastery score rings (circular progress indicators, 0-100%)
-- Topic cards with:
-  - Topic name + icon
-  - Mastery percentage
-  - Last attempted date
-  - Weak areas tag
-- Grid layout: 2 columns on mobile
+**2. Content Upload Hub**
+- Three upload cards in vertical stack:
+  - "Upload PDF" (document icon, gradient background)
+  - "Add Link" (link icon, different gradient)
+  - "Paste Text" (text icon, third gradient)
+- Each card: 120px height, large touch area, preview of last upload
+- Progress indicator during processing
 
-**3. Learning History Timeline**
-- Chronological list with:
-  - Session date/time
-  - Topic covered
-  - Duration badge
-  - Performance indicator (color-coded dot)
-- Expandable detail view
+**3. Lesson Plan Dashboard**
+- Hero stats card: Total lessons, hours learned, current streak
+- Subject category pills (horizontal scroll): Color-coded by topic
+- Lesson cards (grid, 2 columns):
+  - Gradient background per category
+  - Subject name + source indicator (PDF/Link/Text icon)
+  - Progress ring (0-100%)
+  - Estimated time remaining
+  - "Continue Learning" button
 
-**4. Topic Cards**
-- Card elevation: 2dp
-- Left accent border (4px) indicating difficulty
-- Content: Topic name, description, estimated time
-- Status badge: "Not Started" / "In Progress" / "Mastered"
+**4. Progress Tracking**
+- Weekly heatmap calendar (color intensity shows activity)
+- Circular mastery rings per subject
+- Skill breakdown: Colorful horizontal bar charts
+- Achievement badges with gradient backgrounds
+- Learning streak flame counter (prominent)
+
+**5. Category Cards**
+- Bold gradient backgrounds (different per category)
+- Subject icon (large, white)
+- Topic count badge
+- Last accessed timestamp
+- Subtle colorful shadow (8px blur)
 
 ### Navigation
-- Bottom navigation bar (3 tabs):
-  - Learn (home/voice interface)
-  - Progress (dashboard)
-  - Topics (content library)
-- Top app bar: minimal, shows current context only
+- Bottom navigation (3 tabs, colorful icons):
+  - Learn (microphone icon)
+  - Library (book icon)
+  - Progress (chart icon)
+- Top app bar: Context title + hamburger menu (settings, profile)
 
-### Forms & Controls
-- Large buttons: 56px height minimum (driving-safe touch targets)
-- Switches for settings: Material 3 switches
-- Difficulty selector: Segmented button group
+### Buttons & Controls
+- Primary CTA: Gradient background, 56px height, rounded corners (16px)
+- Secondary: Outlined with gradient border
+- FAB: Solid with subtle gradient, 80px diameter
+- Switches: Material 3 style with colorful track
+- Sliders: Gradient track for difficulty/speed settings
 
-### Voice Feedback
-- Listening indicator: Pulsing animation (subtle)
-- Speaking indicator: Waveform bars
-- Status chips: "Listening...", "Thinking...", "Speaking..."
+### Voice Feedback Elements
+- Listening: Pulsing gradient ring animation
+- Processing: Rotating colorful dots
+- Speaking: Animated waveform with gradient fill
+- Status chips: Gradient backgrounds with white text
 
-### Data Display
-- Streak counter: Large number with flame icon
-- Weekly heatmap: Calendar grid with mastery intensity
-- Skill breakdown: Horizontal bar charts
+---
+
+## Screen Layouts
+
+**Home/Voice Screen:**
+- Top third: Current lesson info + gradient category badge
+- Middle: Large waveform visualization (gradient fill)
+- Bottom: FAB + horizontal chip bar for quick actions
+- Sticky bottom nav
+
+**Library Screen:**
+- Search bar (top, gradient underline on focus)
+- "Add Content" button (prominent, gradient)
+- Category filter pills (horizontal scroll, colorful)
+- Lesson cards in scrollable grid (2 columns)
+- Empty state: Playful illustration + "Upload Your First Lesson" CTA
+
+**Progress Dashboard:**
+- Hero stats card (gradient background, white text)
+- Segmented control: Week/Month/All Time
+- Subject mastery rings (colorful, 3-4 visible)
+- Recent sessions timeline (color-coded dots)
+- Achievement gallery
+
+**Active Session Screen:**
+- Minimal UI (full focus on voice)
+- Gradient background (subtle, doesn't compete)
+- Only transcription + waveform visible
+- "Stop Session" button (top right, 56px, high contrast)
 
 ---
 
 ## Animations
 
-**Minimal approach - safety first:**
-- Voice waveform: Gentle amplitude animation (200ms ease)
-- Progress rings: Fill animation on load (500ms ease-out)
-- Card entry: Subtle fade-in only (300ms)
-- NO complex transitions or distracting motion
+**Strategic Use:**
+- Waveform: Smooth amplitude animation (200ms ease)
+- Progress rings: Fill animation on load (600ms ease-out)
+- Gradient buttons: Subtle shift on press (300ms)
+- Card entry: Gentle fade-in (400ms)
+- Category pills: Horizontal scroll momentum
+**NO** distracting or complex motion - safety remains priority
 
 ---
 
 ## Images
 
-**No hero images needed** - this is a utility app focused on functionality.
+**Hero Images:** Not applicable - utility-focused mobile web app
 
-**Icon Usage:**
-- Material Icons for all UI elements via Google Fonts
-- Topic icons: Simple, monochromatic glyphs
-- Achievement badges: Flat illustrated icons
+**Illustrations:**
+- Empty states: Colorful line art (library with no content, completed all lessons)
+- Onboarding: 3 screens showing upload→learn→master flow
+- Achievement badges: Flat colorful icons
 
-**Illustrations (minimal):**
-- Empty states: Simple line illustrations (progress screen when no data)
-- Onboarding: 3 screens with minimal spot illustrations showing voice interaction
-
----
-
-## Screen-Specific Layouts
-
-**Home/Voice Screen:**
-- Top 1/3: Current topic + mode
-- Middle: Voice visualization (large, prominent)
-- Bottom: Push-to-talk FAB + quick actions
-
-**Progress Dashboard:**
-- Top: Overall stats (streak, total topics, avg mastery)
-- Scrollable grid: Topic mastery cards
-- Bottom nav always visible
-
-**Topic Library:**
-- Search bar at top
-- Categorized sections (Arrays, Recursion, etc.)
-- Topic cards in vertical list
-
-**Session Active Screen:**
-- Minimal UI - full focus on voice
-- Only transcription + waveform visible
-- Emergency "Stop" button (top right corner)
+**Icons:** Material Icons via CDN for all UI elements
 
 ---
 
 ## Key Design Decisions
 
-1. **Large touch targets throughout** (56px minimum) for driving scenarios
-2. **High contrast text** (WCAG AAA) for glance-ability
-3. **Persistent bottom navigation** for quick mode switching
-4. **Circular progress indicators** for mastery (intuitive 0-100% visualization)
-5. **Monochromatic icons** to reduce visual noise
-6. **Generous whitespace** between interactive elements (16px minimum)
+1. **Vibrant gradient system** throughout for energy and engagement
+2. **Category color-coding** makes content types instantly recognizable
+3. **Large, colorful touch targets** (56px+) for driving safety
+4. **Generous whitespace** (24-32px) between interactive elements
+5. **Bold gradient buttons** signal primary actions
+6. **Colorful progress indicators** make achievement visible and rewarding
+7. **Card-based layout** with subtle colorful shadows (4-8px blur)
+8. **Dark mode** uses rich deep backgrounds with same vibrant accent system
+9. **High contrast text** (white on gradients, dark on light) for glance-ability
 
-This creates a focused, safety-conscious interface that supports but doesn't compete with the voice-first experience.
+This creates an energetic, modern interface that makes learning feel exciting while maintaining the voice-first, safety-conscious interaction model essential for hands-free use.

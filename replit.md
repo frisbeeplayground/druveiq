@@ -23,13 +23,14 @@ DriveLearn is a voice-first, conversational learning system designed for profess
 │   │   │   └── quick-actions.tsx
 │   │   ├── pages/            # Page components
 │   │   │   ├── learn.tsx     # Voice session interface
-│   │   │   ├── progress.tsx  # Progress dashboard
-│   │   │   └── topics.tsx    # Topic library
+│   │   │   ├── library.tsx   # Content library (topics + user content)
+│   │   │   ├── add-content.tsx # Add new content (PDF/Link/Text)
+│   │   │   └── progress.tsx  # Progress dashboard
 │   │   ├── lib/              # Utilities
 │   │   ├── hooks/            # Custom hooks
 │   │   ├── App.tsx           # Main app component
 │   │   ├── main.tsx          # Entry point
-│   │   └── index.css         # Global styles
+│   │   └── index.css         # Global styles with gradient utilities
 │   └── index.html
 ├── server/                    # Backend Express server
 │   ├── routes.ts             # API endpoints
@@ -46,9 +47,11 @@ DriveLearn is a voice-first, conversational learning system designed for profess
 ## Core Features
 1. **Voice Learning Session** - Simulated voice interaction with push-to-talk
 2. **Learning Modes** - Explain, Hint, Quiz, Revise, Challenge
-3. **Topic Library** - 5 DSA topics with detailed content
-4. **Progress Tracking** - Mastery scores, session history, streaks
-5. **Dark Mode** - Full theme support
+3. **Content Library** - Pre-defined DSA topics + user-generated content
+4. **User Content Upload** - Support for PDFs, links, and pasted text
+5. **Progress Tracking** - Mastery scores, session history, streaks
+6. **Dark Mode** - Full theme support
+7. **Material You Design** - Vibrant colorful gradients throughout UI
 
 ## Tech Stack
 - **Frontend:** React 18, Wouter, TanStack Query, Tailwind CSS, Shadcn UI
@@ -56,8 +59,11 @@ DriveLearn is a voice-first, conversational learning system designed for profess
 - **Types:** TypeScript, Zod validation, Drizzle schemas
 
 ## API Endpoints
-- `GET /api/topics` - List all topics
+- `GET /api/topics` - List all pre-defined topics
 - `GET /api/topics/:id` - Get topic details
+- `GET /api/content` - List all user-generated content
+- `POST /api/content` - Create new user content
+- `DELETE /api/content/:id` - Delete user content
 - `GET /api/progress` - Get all user progress
 - `GET /api/progress/:topicId` - Get progress for topic
 - `POST /api/sessions` - Start learning session
@@ -65,14 +71,52 @@ DriveLearn is a voice-first, conversational learning system designed for profess
 - `GET /api/sessions/history` - Get session history
 - `GET /api/stats` - Get user statistics
 
-## Running the Application
-The application runs on port 5000 with Express serving both API and frontend via Vite.
+## Navigation
+4-tab bottom navigation:
+- **Learn** (/) - Voice session start page
+- **Library** (/library) - Browse all topics and user content
+- **Add** (/add) - Upload new content
+- **Progress** (/progress) - View learning stats
 
-## DSA Topics Included
+## Design System
+Vibrant Material You color scheme with gradient utilities:
+- Primary: Purple/Indigo gradient
+- Coral: Orange/Red gradient  
+- Teal: Cyan/Green gradient
+- Amber: Yellow/Orange gradient
+- Pink: Pink/Magenta gradient
+
+Gradient CSS classes: `gradient-primary`, `gradient-coral`, `gradient-teal`, `gradient-amber`, `gradient-pink`, `gradient-text`
+
+## Learning Topics Included
+
+### Data Structures
 1. Arrays (Easy) - 15 min
-2. Binary Search (Medium) - 20 min
-3. Recursion (Medium) - 25 min
-4. Sorting Algorithms (Medium) - 30 min
-5. Linked Lists (Easy) - 20 min
+2. Binary Search (Medium) - 20 min  
+3. Linked Lists (Easy) - 20 min
+4. Hash Tables (Medium) - 25 min
+5. Trees and Graphs (Hard) - 35 min
 
-Each topic includes explanations, common mistakes, key points, and quiz questions with hints.
+### Algorithms
+1. Binary Search (Medium) - 20 min
+2. Recursion (Medium) - 25 min
+3. Sorting Algorithms (Medium) - 30 min
+
+### DBMS
+1. Database Normalization (Medium) - 30 min
+2. Database Indexing & Query Optimization (Hard) - 35 min
+
+### Design Patterns
+1. Creational Design Patterns (Medium) - 30 min
+2. Behavioral Design Patterns (Hard) - 35 min
+
+### System Design
+1. URL Shortener (Hard) - 40 min
+2. Rate Limiter (Hard) - 35 min
+
+Each topic includes:
+- Detailed explanations and key concepts
+- Common mistakes to avoid
+- DESIGN PROBLEMS: Real-world scenarios for hands-on practice
+- COUNTER QUESTIONS: Challenge assumptions and deepen understanding
+- Hints and step-by-step guidance

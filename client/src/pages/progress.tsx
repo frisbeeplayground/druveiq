@@ -64,7 +64,7 @@ export default function ProgressPage() {
   return (
     <div className="p-4 pb-20 space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Your Progress</h1>
+        <h1 className="text-2xl font-bold gradient-text">Your Progress</h1>
         <p className="text-muted-foreground text-sm mt-1">
           Track your learning journey and mastery
         </p>
@@ -85,7 +85,7 @@ export default function ProgressPage() {
             {topicsWithProgress.map(({ topic, progress }) => (
               <Card 
                 key={topic.id}
-                className="p-4 flex flex-col items-center gap-3 hover-elevate cursor-pointer"
+                className="p-4 flex flex-col items-center gap-3 hover-elevate active-elevate-2 cursor-pointer overflow-hidden"
                 onClick={() => navigate("/")}
                 data-testid={`card-mastery-${topic.id}`}
               >
